@@ -4,7 +4,7 @@
 local addonName, ns = ...
 
 ns.name = addonName
-ns.version = "0.3.0"
+ns.version = "0.4.0"
 ns.PREFIX = "|cff66ccffPlayfulls+|r "
 
 -- ------------------------------------------------------------------ client API shims

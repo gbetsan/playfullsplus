@@ -1,7 +1,7 @@
 # Feature specs
 
-Per-feature specs. Shared shapes live in `docs/CONVENTIONS.md`; the data schema is the contract
-between the modules that share it.
+Three features, one branch each, written so they can be built in parallel. Shared shapes live in
+`docs/CONVENTIONS.md`; the data schema below is the contract between them.
 
 ## Dependency
 
@@ -11,7 +11,7 @@ recipe data is missing. F1 replaces the placeholder with generated data and neve
 
 ---
 
-## F1 — recipe data pipeline
+## F1 — recipe data pipeline (`feature/recipe-data`)
 
 **Why.** Nothing in the client exposes recipes for a profession you have not opened, and nothing exposes the
 tiers you have already passed. A static table is the only way either becomes possible.
@@ -55,7 +55,7 @@ unresolved reagent.
 
 ---
 
-## F2 — professions overview
+## F2 — professions overview (`feature/professions`)
 
 **Why.** The addon currently only ever talks about the profession window that is open. All learned
 professions should be visible without opening any of them.
@@ -80,7 +80,7 @@ columns read `—`.
 
 ---
 
-## F3 — leveling route browser, including tiers already passed
+## F3 — leveling route browser, including tiers already passed (`feature/routes`)
 
 **Why.** The existing leveling route only answers "what is cheapest from here to 300" for the open
 profession. A player wants to see the whole ladder — including what he skipped below his current skill.
@@ -106,7 +106,7 @@ silently zeroed. Changing to a profession with no data prints a clear message ra
 
 ---
 
-## F4 — cross-house deals tab
+## F4 — cross-house deals tab (`feature/deals`)
 
 **Why.** `Compare` answers "what is this one item worth on each house". A player at the auction house wants
 the other question: *which* items are worth buying right now, ranked, with the risk that decides whether the
@@ -137,25 +137,3 @@ trade is real — how fast the sell side moves, and whether the deposit eats the
 showing buy → sell, net and its flags; an item with no sales history appears with `no-demand` rather than
 vanishing; setting `minProfit` to 0 via the slash command includes sub-1g rows; with one house the tab
 shows the guidance row and nothing errors.
-
-## Client-only unknowns
-
-Everything above was built against the client's published API documentation and tested with
-harnesses that stub the WoW API. These are the things a harness cannot settle, and how to check
-each one with `/pp probe` after a scan:
-
-1. **Whether `GetBrowseResults()` is cumulative.** The scan's per-event rebuild assumes each
-   `AUCTION_HOUSE_BROWSE_RESULTS_ADDED` hands back the whole list so far. `probe` prints the row
-   count seen per event, which settles it in one scan.
-2. **The real `Enum.AuctionHouseSortOrder` members.** The browse query resolves `Price` at
-   runtime and refuses rather than sending a malformed query if it is missing; `probe` prints
-   whether the lookup succeeded.
-3. **The `GetProfessions()` return shape** (separate values with nil holes versus a table) and
-   the position of `GetProfessionInfo`'s skill modifier. Both shapes are accepted and the
-   modifier falls back to `—`; `probe` prints the count and one type per return.
-4. **Commodity event timing** for `/pp ladder` — the 3 s wait, and whether
-   `GetCommoditySearchResultsQuantity` reports units listed or rows.
-5. **Whether this build still has the classic `QueryAuctionItems` path** for non-stackable
-   depth; `probe` records its presence.
-6. **Pixel layout** — the window's rows are laid out from the scroll frame's measured width, so a
-   client whose `BasicFrameTemplateWithInset` insets differ will shift columns, not break them.
