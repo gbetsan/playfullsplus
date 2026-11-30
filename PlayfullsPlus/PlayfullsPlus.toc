@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: Playfulls+ |cff66ccff(pp)|r
+## Notes: Fee and deposit maths, cross-house comparison, suffix prices, per-scan sales rate, market-move notices, and a probe for what this client's auction house hands out. Reads no other addon's internals.
+## Author: Greg Betsan
+## Version: 0.3.0
+## SavedVariables: PlayfullsPlusDB
+## X-Category: Auction House
+## X-Website: https://github.com/gbetsan/playfullsplus
+
+Core.lua
+Market.lua
+Store.lua
+Scan.lua
+Fees.lua
+Compare.lua
+Suffix.lua
+Moves.lua
+Data/Recipes.lua
+Professions.lua
+Routes.lua
+Deals.lua
+UI.lua
